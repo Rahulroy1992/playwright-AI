@@ -80,6 +80,7 @@ graph TB
         end
 
         subgraph pw["🎭 Playwright (Weeks 10–12)"]
+            pw0["Ch 19: PW Basics ✅"]
             pw1["Ch 24: PW Fundamentals"]
             cli["Lecture: Playwright CLI"]
             ai["Lecture: AI Agents"]
@@ -315,6 +316,109 @@ LearnPlaywrightBatch2x/
 │   ├── 165_AA_Parallel.js              # Parallel — await Promise.allSettled([...]) (~fast)
 │   ├── 166_IQ.js                       # IQ — await order, async returns a promise
 │   └── 167_ACLogin.js                  # Real PW test — test.step, loginAs, toBeHidden
+│
+├── chapter_19_Playwright_Basics/       ✅ Playwright Basics — first real project, page fixture, codegen
+│   ├── tests/
+│   │   ├── example.spec.ts             # First test — page.goto + toHaveTitle on TTACart
+│   │   └── codegen-tta-cart.spec.ts    # Recorded via codegen — fill login, assert error alert
+│   ├── playwright.config.ts            # defineConfig — testDir, headless:false, html reporter, trace
+│   └── package.json                    # @playwright/test dependency
+│
+├── chapter_20_Export_Import/           ✅ Export / Import (ES modules)
+│   ├── utils.js                        # named exports — BASE_URL, formatTestName
+│   ├── testutils.js                    # named exports — BASE_URL, formatUpperCaseString
+│   ├── logger.js                       # default export (log) + named export (log2)
+│   └── 01_EXPORT_IMPORT/
+│       ├── 168_EXPORT_IMPORT.js        # export keyword intro
+│       ├── 169_Utils.js                # named imports + `as` alias for name clashes
+│       ├── 170_Logger.js               # default import — no braces, any name
+│       └── ExplainDefault.md           # deep-dive: default vs non-default exports
+│
+├── chapter_21_Classes_and_Objects/     ✅ OOP — class blueprint, new, constructor
+│   ├── 171_Class_Object.js             # class shape — attributes + behaviour
+│   ├── 172_Class_Object2.js            # constructor fires on `new`, object reference
+│   ├── 173_Car.js                      # parameterised constructor + `this`
+│   ├── 174_REAL_Browser.js             # TestCase class — method vs function
+│   ├── 175_IQ.js                        # param constructor, per-object state
+│   ├── 176_Private_Public.js           # `#private` fields vs public
+│   └── 177_Statis.js / 178_Statis.js   # static fields & methods (class-level)
+│
+├── chapter_22_Encapsulation/           ✅ OOP — hide state behind getter/setter gates
+│   ├── 179_Ecap.js                     # #balance hidden, deposit/getBalance gate it
+│   ├── 180_REAK_EXAMPLE.js             # getter/setter for #private fields
+│   ├── 181_Ecap_Car.js                 # get/setEngine controlled access
+│   └── 182_ECap_Bank.js                # setter guard — only cashier can mutate
+│
+├── chapter_23_Inheritance/             ✅ OOP — extends, super(), override, POM
+│   ├── 183_Single_Inheritance.js       # extends — child reuses parent methods
+│   ├── 184_SI_Example.js               # super(name) calls parent constructor
+│   ├── 185_Single_Inheritance_Con.js   # override — child setup wins
+│   ├── 186_IQ.js                       # super.method() calls parent's version
+│   ├── 187_IQ2.js                      # one loop, many subclasses (polymorphism)
+│   ├── 188_REAL_PageObject_Model.js    # BasePage -> Login/Dashboard/Cart
+│   ├── 189_Multiple_Inheritance.js     # JS forbids extends A, B
+│   ├── 190_Multiple_Level_Inheritance.js  # Base -> Auth -> Admin
+│   └── 191_Hierarchial_Inheritance.js  # one parent, many children
+│
+├── chapter_24_Polymorphism/            ✅ OOP — method overriding, many forms
+│   └── 192_Method_Overriding.js        # same setup(), subclass redefines it
+│
+├── chapter_25_OOP_Interview_Questions/ ✅ OOP drills — fields, defaults, this, chaining
+│   ├── EX1.js                          # Bug class — fields + display()
+│   ├── EX2.js                          # constructor default values
+│   ├── EX3.js                          # `this` per object
+│   └── EX4.js                          # method chaining — return this
+│
+├── chapter_26_Typescript/              ✅ TypeScript — type annotations, primitives, void/never
+│   ├── 193_TS.js                       # plain JS — no types (the "before")
+│   ├── 194_TS_HelloWorld.ts            # first .ts — `let x: string`, typed params + return
+│   ├── 195_TS_Part1.ts                 # `: void` function
+│   ├── 196_TS_Part2.ts                 # primitives, arrays, any vs unknown
+│   ├── 197_TS_Part2.ts                 # unknown narrowing, arrow + object annotations
+│   ├── 198_Part3.ts                    # void vs never (throw / infinite loop)
+│   ├── 199_IQ.ts                       # typed helpers — string/number/boolean/void
+│   └── 200_IQ.ts                       # typed array filter — number[] in/out
+│
+├── chapter_27_TypeScript_Interface/    ✅ TypeScript — interfaces, optional, readonly, extends
+│   ├── 201_IF.ts                       # interface shape — object must match
+│   ├── 202_IF_Part2.ts                 # optional `?` properties
+│   ├── 203_IF_READONLY.ts              # readonly + optional combined
+│   ├── 204_IF_READOnly.ts              # readonly fields + readonly arrays
+│   ├── 205_Interface.ts                # method signatures in an interface
+│   ├── 206_Hooks.ts                    # function-type interface (callable)
+│   ├── 207_Bug REPORT.ts               # array-of-objects modelled by interface
+│   ├── 208_TestConfig.ts               # optional config props (CI vs local)
+│   ├── 209_REAL_EXAMPLE.ts             # interface `extends` — BasePage → LoginPage
+│   └── 210_Class_Interface.ts          # class `implements` an interface
+│
+├── chapter_28_ENUM/                    ✅ TypeScript — enums (named constants)
+│   ├── 211_ENUM.ts                     # string enum — TestStatus
+│   ├── 212_Enum_Fn.ts                  # severity + environment URL enums
+│   ├── 213_ENUM.ts                     # enum in a switch — Browser
+│   └── 214_API_.ts                     # HTTPMethod enum as fn param
+│
+├── chapter_29_Typescript_Generic/      ✅ TypeScript — generics `<T>`
+│   ├── 215_Generic.ts                  # generic function — getFirstResult<T>
+│   ├── 216_Generic_Class.ts            # generic class — TestDataStorage<T>
+│   └── 217_Generic_API_RESPONSE.ts     # generic wrapper — wrapResponse<T>
+│
+├── chapter_30_PRIVATE_PUBLIC_PROTECTED/ ✅ TypeScript — access modifiers + abstract
+│   ├── 218_PPP.ts                      # public / private / protected
+│   ├── 219_PageObjectModel.ts          # protected reused by subclass (POM)
+│   ├── 220_READONLY.ts                 # readonly class fields
+│   └── 221_Abstract_Class.ts           # abstract class — forced contract + shared code
+│
+├── chapter_31_Type_Overide_Decortors/  ✅ TypeScript — type assertions, override, decorators
+│   ├── 222_Type_As.ts                  # `as` assertion — unknown → typed interface
+│   ├── 223_Type_Alias_As.ts            # assert an API response shape onto unknown JSON
+│   ├── 224_Override.ts                 # `override` keyword — child redefines base method
+│   ├── 225_IQ.ts                       # override IQ — parent ref calls parent method
+│   ├── 226_Decorator.ts                # method decorator — @Log wraps add() to trace args
+│   ├── 227_Decortors_2.ts              # decorator returning a replacement function
+│   ├── 228_Multiple_Decor.ts           # stacking decorators — bottom-up application order
+│   └── tsconfig.json                   # local TS config — experimentalDecorators: true
+│
+├── tsconfig.json                       ⚙️  TS compiler config (strict, nodenext, esnext)
 │
 └── README.md                           👋 You are here
 ```
@@ -4064,14 +4168,741 @@ let [a, b, c] = await Promise.allSettled([
 
 ---
 
+## 📖 What's in Chapter 19 — Playwright Basics (Available Now)
+
+The first **real Playwright project** — its own `package.json`, a `playwright.config.ts`, and TypeScript tests under `tests/`. This is where every JS/async concept from Ch 1–18 starts paying off.
+
+### Files
+
+| File | Topic | What you'll learn |
+|------|-------|-------------------|
+| `tests/example.spec.ts` | First test | `test()`, the built-in `page` fixture, `page.goto`, `expect(page).toHaveTitle` |
+| `tests/codegen-tta-cart.spec.ts` | Codegen recording | A login flow recorded by `codegen` — `locator`, `fill`, `click`, `toBeVisible`, `toContainText`, `toMatchAriaSnapshot` |
+| `playwright.config.ts` | Project config | `defineConfig`, `testDir`, `fullyParallel`, `retries`, `reporter: 'html'`, `headless: false`, `trace` |
+
+### Concept
+
+**Concept:** Playwright drives a real browser from a Node test file. Each test receives a `page` fixture (a fresh browser tab), you `await` actions on it (`goto`, `click`, `fill`), and assert with `await expect(...)`. `codegen` watches you click through a site and writes the test for you.
+
+**Why:** It removes the boilerplate of launching browsers and managing tabs — the `page` fixture is handed to you, ready to use. `codegen` gets a working draft in seconds so you tune locators instead of writing from scratch.
+
+**Q&A — why use this?**
+- **Q: Where does `page` come from?** A: It's a built-in Playwright fixture, auto-injected into the test callback — `async ({ page }) => {}`. A clean isolated browser context per test, no manual `browser.newPage()`.
+- **Q: Why is everything `await`-ed?** A: Browser actions are async (Ch 18). `goto`, `click`, `fill`, and `expect()` all return promises — skip an `await` and you assert before the page is ready, causing flaky failures.
+- **Q: What's `toMatchAriaSnapshot`?** A: An accessibility-tree assertion `codegen` emits — it captures the element's ARIA role/name (e.g. `- alert: "..."`) so the test verifies the page is accessible, not just visually correct.
+
+```mermaid
+flowchart LR
+    A[npx playwright test] --> B[Read playwright.config.ts]
+    B --> C[Launch chromium<br/>headless:false]
+    C --> D[Inject page fixture]
+    D --> E["page.goto&#40;ttacart&#41;"]
+    E --> F["page.locator&#40;...&#41;.fill / click"]
+    F --> G["await expect&#40;...&#41;"]
+    G --> H{Pass?}
+    H -->|Yes| I[✅ html report]
+    H -->|No, retry| J[Trace on-first-retry 🔍]
+    style I fill:#e8f5e9,stroke:#2e7d32
+    style J fill:#fff3e0,stroke:#e65100
+```
+
+```ts
+// tests/example.spec.ts — your first Playwright test
+import { test, expect } from '@playwright/test'
+
+// `page` is a built-in fixture — a fresh browser tab, handed to you.
+test("Verify that the title will be TTA Cart", async ({ page }) => {
+  await page.goto("https://app.thetestingacademy.com/playwright/ttacart/");
+  await expect(page).toHaveTitle("TTACart - Login");
+});
+
+// tests/codegen-tta-cart.spec.ts — recorded with `npx playwright codegen`
+test('login shows error for bad credentials', async ({ page }) => {
+  await page.goto('https://app.thetestingacademy.com/playwright/ttacart/');
+  await page.locator('[data-test="username"]').fill('abc');
+  await page.locator('[data-test="password"]').fill('abcbcbc');
+  await page.locator('[data-test="login-button"]').click();
+  await expect(page.locator('[data-test="error"]')).toBeVisible();
+  await expect(page.locator('[data-test="error"]'))
+    .toContainText('Epic sadface: Username and password do not match any user in this service');
+});
+```
+
+### Run them
+
+```bash
+cd chapter_19_Playwright_Basics
+npm install                  # installs @playwright/test
+npx playwright install       # downloads the browsers
+npx playwright test          # run all tests (headed — headless:false)
+npx playwright show-report   # open the html report
+npx playwright codegen https://app.thetestingacademy.com/playwright/ttacart/  # record your own
+```
+
+---
+
+## 📖 What's in Chapter 20 — Export / Import (Available Now)
+
+The entry point to **ES modules** — how one file shares code and another consumes it. Master `export` / `import` here and every Page Object, fixture, and util file in later chapters reads cleanly.
+
+| File | Topic | What you'll learn |
+|------|-------|-------------------|
+| `utils.js` | Named exports | `export let BASE_URL`, `export function formatTestName` |
+| `testutils.js` | Named exports | A second module exporting its own `BASE_URL` — sets up a name clash |
+| `logger.js` | Default + named | `export default function log` alongside a named `export function log2` |
+| `01_EXPORT_IMPORT/169_Utils.js` | Named imports | `import { BASE_URL as bul_util }` — braces + `as` alias to dodge clashes |
+| `01_EXPORT_IMPORT/170_Logger.js` | Default import | `import log from ...` — no braces, name is yours to pick |
+| `01_EXPORT_IMPORT/ExplainDefault.md` | Reference | Side-by-side default vs non-default export rules |
+
+### Concept
+
+**Concept:** A module exposes code two ways — **named exports** (`export`, many per file, imported by exact name in `{ }`) and a single **default export** (`export default`, imported with no braces under any name you choose).
+
+**Why:** Without modules everything lives in one global soup. `export`/`import` give explicit boundaries — you import only what you need, and the compiler catches typos in names.
+
+**Q&A — why use this?**
+- **Q: Braces or no braces?** A: Named imports need `{ }` and must match the exported name. The default import takes no braces and you name it whatever you want.
+- **Q: Two files both export `BASE_URL` — collision?** A: Alias one with `as`: `import { BASE_URL as bul_util } from "../utils.js"`. Both bindings coexist.
+- **Q: How many defaults per file?** A: Exactly one. You can mix it with as many named exports as you like (see `logger.js`).
+
+```mermaid
+flowchart TD
+    Q{What kind of export?} -->|many helpers| N["export function foo"]
+    Q -->|the module's main thing| D["export default log"]
+    N --> NI["import &#123; foo, bar as baz &#125; from '...'"]
+    D --> DI["import anyName from '...'"]
+    NI --> R[Used in consumer file]
+    DI --> R
+    style D fill:#e8f5e9,stroke:#2e7d32
+    style N fill:#e3f2fd,stroke:#1565c0
+```
+
+```js
+// utils.js — named exports (many allowed)
+export let BASE_URL = "https://api.staging.com";
+export function formatTestName(name) {
+  return "TC_" + name.toUpperCase();
+}
+
+// logger.js — one default + one named
+export default function log(message) {
+  console.log("[LOG] - default " + message);
+}
+export function log2(message) {
+  console.log("[LOGS] " + message);
+}
+
+// 169_Utils.js — named imports, `as` alias to avoid BASE_URL clash
+import { BASE_URL as bul_util, formatTestName } from "../utils.js";
+import { BASE_URL as bul_testtul } from "../testutils.js";
+console.log(formatTestName("login")); // TC_LOGIN
+
+// 170_Logger.js — default import, no braces, name is yours
+import log from "../logger.js";
+log("starting the test cases"); // [LOG] - default starting the test cases
+```
+
+### Run them
+
+```bash
+cd chapter_20_Export_Import
+node 01_EXPORT_IMPORT/169_Utils.js     # named imports + alias
+node 01_EXPORT_IMPORT/170_Logger.js    # default import
+```
+
+> 📄 Full breakdown: [`chapter_20_Export_Import/01_EXPORT_IMPORT/ExplainDefault.md`](chapter_20_Export_Import/01_EXPORT_IMPORT/ExplainDefault.md)
+
+---
+
+## 📖 What's in Chapter 21 — Classes & Objects (Available Now)
+
+The heart of OOP — a **class** is a blueprint, an **object** is one instance built with `new`. Constructors seed `this`, `#private` hides data, `static` lives on the class.
+
+| File | Topic | What you'll learn |
+|------|-------|-------------------|
+| `171_Class_Object.js` | Class shape | Attributes (fields) + behaviour (methods) — the blueprint |
+| `172_Class_Object2.js` | `new` + constructor | Constructor fires on `new`; object reference vs the object |
+| `173_Car.js` | Parameterised constructor | Pass values into `new Car("Model S")`, store on `this.name` |
+| `174_REAL_Browser.js` | Method vs function | A method is a function that lives inside a class |
+| `175_IQ.js` | Per-object state | Each `new` makes its own `this` — independent fields |
+| `176_Private_Public.js` | `#private` vs public | `#apiKey` is unreachable outside; expose via a method |
+| `177_Statis.js` / `178_Statis.js` | `static` members | Class-level fields/methods — call on the class, not an instance |
+
+**Concept:** A **class** is a blueprint; an **object** is one instance built with `new`. The `constructor` runs once at creation to seed `this`. `#name` fields are private (hidden outside the class); `static` members belong to the class itself, shared across all instances.
+
+**Why:** Classes bundle data + the behaviour acting on it into one named unit — exactly what a Page Object is (locators = fields, actions = methods). Private fields protect secrets (API keys); static members hold shared config.
+
+**Q&A — why use this?**
+- **Q: Constructor vs a normal method?** A: The `constructor` auto-runs once on `new` to initialise `this`. Normal methods run only when you call them.
+- **Q: What does `#` do?** A: Marks a truly private field — `cred.#apiKey` outside the class throws; `cred.apiKey` is `undefined`. Access it through a method like `getAuthHeader()`.
+- **Q: When `static`?** A: When the value belongs to the class, not any one object — `Student.mentor_name`, a shared counter, a factory helper. Called as `Student.display()`, never on an instance.
+
+```mermaid
+classDiagram
+    class Credentials {
+        +user
+        -#apiKey
+        +constructor(user, key)
+        +getAuthHeader()
+    }
+    class Student {
+        +name_student
+        +age
+        +static mentor_name
+        +static display()
+    }
+    note for Credentials "#apiKey hidden\nreach via method"
+    note for Student "static = class-level\nStudent.display()"
+```
+
+```js
+// 173_Car.js — class blueprint + parameterised constructor + this
+class Car {
+  constructor(name) {
+    this.name = name;        // runs once on `new`
+  }
+  drive() {                  // method = function inside a class
+    console.log("i am driving", this.name);
+  }
+}
+const tesla = new Car("Model S");
+tesla.drive();               // i am driving Model S
+
+// 176_Private_Public.js — #private vs public
+class Credentials {
+  #apiKey;                   // private — hidden outside
+  constructor(user, key) {
+    this.user = user;        // public
+    this.#apiKey = key;
+  }
+  getAuthHeader() { return "Bearer " + this.#apiKey; }
+}
+const cred = new Credentials("admin", "secret_1234");
+console.log(cred.getAuthHeader());  // Bearer secret_1234
+
+// 177_Statis.js — static = class-level, not per-object
+class Student {
+  static mentor_name = "Pramod Dutta";
+  static display() { console.log("class-level method"); }
+}
+console.log(Student.mentor_name);   // call on the class, not an instance
+```
+
+### Run them
+
+```bash
+node 173_Car.js          # blueprint + constructor
+node 176_Private_Public.js  # #private fields
+node 177_Statis.js       # static members
+```
+
+---
+
+## 📖 What's in Chapter 22 — Encapsulation (Available Now)
+
+Hide internal data behind `#private` fields, expose it only through methods. The object guards its own state.
+
+| File | Topic | What you'll learn |
+|------|-------|-------------------|
+| `179_Ecap.js` | Hide state | `#balance` is private; `deposit()` / `getBalance()` are the only doors |
+| `180_REAK_EXAMPLE.js` | Getter / setter | Read `#child1` via `getChild1()`, change via `setChild1()` |
+| `181_Ecap_Car.js` | Controlled access | `getEngine` / `setEngine` wrap a private `#engine` |
+| `182_ECap_Bank.js` | Guarded setter | `setBalance` mutates only when `isCashier` — validation on write |
+
+**Concept:** Encapsulation = hide internal data behind `#private` fields and expose it only through methods (getters/setters). The object guards its own state.
+
+**Why:** Outside code can't corrupt internals. A setter can validate (`if (amount > 0)`, `if (isCashier)`) before allowing a change — impossible if the field were public.
+
+**Q&A — why use this?**
+- **Q: Difference from just using `#`?** A: `#` is the mechanism; encapsulation is the pattern — private field + public method gate. The method is where rules live.
+- **Q: Why a setter instead of a public field?** A: A setter can reject bad input. `182_ECap_Bank.js` blocks non-cashiers from changing the balance.
+- **Q: Where in testing?** A: A Page Object hides its locators (`#usernameField`) and exposes `login()` — callers can't fiddle with selectors.
+
+```mermaid
+flowchart LR
+    Caller -->|deposit&#40;100&#41;| M[public method]
+    Caller -.->|"account.#balance ❌"| X[blocked]
+    M -->|validates then writes| P["#balance (private)"]
+    M -->|getBalance&#40;&#41;| Caller
+    style P fill:#ffebee,stroke:#c62828
+    style X fill:#ffebee,stroke:#c62828
+```
+
+```js
+// 182_ECap_Bank.js — setter guards the write
+class ICICI {
+  #balance;
+  constructor(name, balance) { this.name = name; this.#balance = balance; }
+  getBalance() { return this.#balance; }
+  setBalance(balance, isCashier) {
+    if (isCashier) this.#balance = balance;
+    else console.log("Not allowed");      // validation on write
+  }
+}
+let acc = new ICICI("Pramod", 1000);
+acc.setBalance(10000000, false);  // Not allowed
+acc.setBalance(300000, true);     // ok — cashier
+```
+
+---
+
+## 📖 What's in Chapter 23 — Inheritance (Available Now)
+
+A child class `extends` a parent — reusing, adding, and overriding. `super()` calls the parent constructor; `super.method()` the parent's method.
+
+| File | Topic | What you'll learn |
+|------|-------|-------------------|
+| `183_Single_Inheritance.js` | `extends` | `LoginPage extends BasePage` — child reuses `open()`/`close()` |
+| `184_SI_Example.js` | `super()` | `super(name)` runs the parent constructor first |
+| `185_Single_Inheritance_Con.js` | Override | Child `setup()` replaces parent's |
+| `186_IQ.js` | `super.method()` | Call the parent's version, then add to it |
+| `187_IQ2.js` | Polymorphic loop | One array of subclasses, each `execute()` differs |
+| `188_REAL_PageObject_Model.js` | Real POM | `BasePage` → `Login`/`Dashboard`/`Cart`, each `verify()` |
+| `189_Multiple_Inheritance.js` | Not allowed | `extends A, B` is a `SyntaxError` in JS |
+| `190_Multiple_Level_Inheritance.js` | Multi-level | `BasePage` → `AuthPage` → `AdminPage` |
+| `191_Hierarchial_Inheritance.js` | Hierarchical | One parent, many children |
+
+**Concept:** Inheritance lets a child class `extends` a parent — reusing its fields/methods, adding its own, and optionally overriding. `super(...)` calls the parent constructor; `super.method()` calls the parent's method.
+
+**Why:** Shared behaviour lives once in a base class. Every Page Object inherits `open()`/`close()` from `BasePage` — write it once, reuse everywhere.
+
+**Q&A — why use this?**
+- **Q: `super()` vs `super.fn()`?** A: `super()` (in a constructor) runs the parent constructor. `super.fn()` calls the parent's method `fn` — used when you override but still want the parent's work.
+- **Q: Multiple inheritance?** A: JS forbids `extends A, B`. Use multi-level (`A → B → C`) or composition instead.
+- **Q: Override = lose the parent?** A: Only if you don't call `super.method()`. `186_IQ.js` calls `super.setup()` then adds extra steps.
+
+```mermaid
+classDiagram
+    BasePage <|-- LoginPage
+    BasePage <|-- DashboardPage
+    BasePage <|-- CartPage
+    BasePage : +open()
+    BasePage : +close()
+    LoginPage : +verify()
+    DashboardPage : +verify()
+    CartPage : +verify()
+```
+
+```js
+// 184_SI_Example.js — extends + super()
+class Animal {
+  constructor(name) { this.name = name; }
+  eat() { console.log(this.name + " is eating"); }
+}
+class Dog extends Animal {
+  constructor(name, breed) {
+    super(name);          // parent constructor first
+    this.breed = breed;
+  }
+  bark() { console.log(this.name + " is barking!"); }
+}
+const dog = new Dog("Rex", "Labrador");
+dog.eat();   // inherited
+dog.bark();  // own method
+
+// 186_IQ.js — override but keep parent via super.method()
+class UITest extends BaseTest {
+  setup() {
+    super.setup();                       // run parent's setup
+    console.log("UI: maximize window");  // then add to it
+  }
+}
+```
+
+---
+
+## 📖 What's in Chapter 24 — Polymorphism (Available Now)
+
+Same method name, different behaviour per class. Calling code stays identical.
+
+| File | Topic | What you'll learn |
+|------|-------|-------------------|
+| `192_Method_Overriding.js` | Method overriding | Same `setup()` name, subclass supplies its own body |
+
+**Concept:** Polymorphism = "many forms". The same method name (`setup()`, `execute()`, `verify()`) behaves differently depending on the object's actual class. Calling code stays identical.
+
+**Why:** Loop over a mixed list of objects and call one method — each does the right thing. No `if (type === ...)` ladders.
+
+**Q&A — why use this?**
+- **Q: Overriding vs overloading?** A: JS does **overriding** (child redefines a parent method). It has no true overloading (same name, different signatures) — last definition wins.
+- **Q: How is it "many forms"?** A: `test.execute()` runs unit, API, or E2E logic depending on which subclass `test` is — see `187_IQ2.js`.
+- **Q: Where in frameworks?** A: A runner loops `pages.forEach(p => p.verify())`; each Page Object's `verify()` runs its own checks (`188_REAL_PageObject_Model.js`).
+
+```js
+// 192_Method_Overriding.js — same name, different body
+class BaseTest {
+  setup() { console.log("Base: open browser"); }
+}
+class APIPage extends BaseTest {
+  setup() { console.log("APITest: open browser"); }  // overrides
+}
+new APIPage().setup();   // APITest: open browser
+```
+
+---
+
+## 📖 What's in Chapter 25 — OOP Interview Questions (Available Now)
+
+Four warm-up drills: `EX1` Bug class (fields + `display()`), `EX2` constructor default values, `EX3` `this` per object, `EX4` method chaining (`return this`).
+
+```js
+// EX4.js — return this enables chaining
+class Counter {
+  constructor() { this.count = 0; }
+  increment() { this.count++; return this; }   // hand back the object
+  display() { console.log("Count:", this.count); return this; }
+}
+new Counter().increment().increment().increment().display();  // Count: 3
+```
+
+### Run them
+
+```bash
+node chapter_22_Encapsulation/182_ECap_Bank.js          # guarded setter
+node chapter_23_Inheritance/186_IQ.js                   # super.method()
+node chapter_24_Polymorphism/192_Method_Overriding.js   # overriding
+node chapter_25_OOP_Interview_Questions/EX4.js          # method chaining
+```
+
+---
+
+## 📖 What's in Chapter 26 — TypeScript (Available Now)
+
+JavaScript with **types**. Annotate variables, parameters, and return values so the compiler catches mistakes *before* the test runs — no more `undefined is not a function` at runtime.
+
+| File | Topic | What you'll learn |
+|------|-------|-------------------|
+| `193_TS.js` | Plain JS (the "before") | Untyped `let` + `function add(a, b)` — nothing stops `add("1", 2)` |
+| `194_TS_HelloWorld.ts` | First types | `let x: string`, typed params `(a: number, b: number): number` |
+| `195_TS_Part1.ts` | `void` | A function that returns nothing |
+| `196_TS_Part2.ts` | Primitives + arrays | `string`/`number`/`boolean`/`null`, `number[]` vs `Array<string>`, `any` vs `unknown` |
+| `197_TS_Part2.ts` | Narrowing + shapes | `typeof` narrowing on `unknown`, arrow + inline object annotations |
+| `198_Part3.ts` | `void` vs `never` | `never` = throws or loops forever, no return |
+| `199_IQ.ts` / `200_IQ.ts` | Typed helpers | `string`/`number`/`boolean`/`void` fns, typed `number[]` filter |
+
+**Concept:** TypeScript = JavaScript + a type layer. You write `: type` annotations; `tsc` checks them and compiles to plain JS. Types vanish at runtime — they're a compile-time safety net.
+
+**Why:** Catch bugs at author time. A wrong argument type, a typo'd property, a missing return — all flagged in the editor instead of failing mid-test in CI.
+
+**Q&A — why use this?**
+- **Q: `any` vs `unknown`?** A: `any` switches off checking — anything goes. `unknown` is the safe version: you must narrow (`typeof x === "string"`) before using it. Prefer `unknown`.
+- **Q: `void` vs `never`?** A: `void` returns (just no useful value). `never` *never* returns — it throws or loops forever, so code after the call is unreachable.
+- **Q: How do I run a `.ts` file?** A: Node ≥ 22.18 runs it directly: `node file.ts`. Or `npx tsx file.ts`. Or compile with `npx tsc` then `node file.js`.
+
+```ts
+// 196_TS_Part2.ts — primitives, arrays, any vs unknown
+let age: number = 30;
+let numbers: number[] = [1, 2, 3];
+let names: Array<string> = ["John", "Jane"];
+let anything: any = "hello";       // unchecked — avoid
+let value: unknown = "hello";      // safe — must narrow before use
+
+// 198_Part3.ts — void vs never
+function sayHello(msg: string): void { console.log(msg); }       // returns nothing
+function throwError(message: string): never { throw new Error(message); } // never returns
+```
+
+### Run them
+
+```bash
+cd chapter_26_Typescript
+node 198_Part3.ts            # Node ≥ 22.18 runs .ts directly
+node 200_IQ.ts               # or: npx tsx 200_IQ.ts
+```
+
+---
+
+## 📖 What's in Chapter 27 — TypeScript Interfaces (Available Now)
+
+An **interface** names the shape of an object — which properties it must have and their types. The compiler then rejects any object that doesn't match.
+
+| File | Topic | What you'll learn |
+|------|-------|-------------------|
+| `201_IF.ts` | Interface basics | `interface TestCase { id: number; ... }` — objects must match exactly |
+| `202_IF_Part2.ts` | Optional `?` | `headers?: object` — property may be absent |
+| `203_IF_READONLY.ts` | `readonly` + optional | `readonly statusCode` can't be reassigned; `?` fields stay optional |
+| `204_IF_READOnly.ts` | readonly fields + arrays | `readonly x` and `readonly number[]` — frozen values |
+
+**Concept:** An interface is a contract for an object's structure. `?` marks a property optional; `readonly` blocks reassignment after creation.
+
+**Why:** API responses, test cases, configs all have a fixed shape. Declare it once as an interface and every object is checked against it — typos and missing fields fail at compile time.
+
+**Q&A — why use this?**
+- **Q: What does `?` do?** A: Makes a property optional — `response2` can include `headers`/`responseTime`, `response1` can omit them. Both satisfy the interface.
+- **Q: What does `readonly` protect?** A: Reassignment. `response.statusCode = 404` is a compile error; `response.body = "..."` (non-readonly) is fine.
+- **Q: Interface vs the inline `{ name: string }` from Ch 26?** A: Same idea — an interface is the **named, reusable** version you can apply to many objects.
+
+```ts
+// 203_IF_READONLY.ts — readonly + optional combined
+interface APIReponse {
+  readonly statusCode: number;   // can't reassign
+  body: string;
+  headers?: object;              // optional
+  responTime?: number;
+}
+let response: APIReponse = { statusCode: 200, body: '{"user": "admin"}' };
+// response.statusCode = 404;    // ❌ compile error — readonly
+response.body = "updated";        // ✅ allowed
+```
+
+**More interface patterns** (`205`–`210`): method signatures inside an interface (`205`), a **callable** function-type interface for hooks (`206`), modelling arrays of objects (`207`), optional config props for CI-vs-local (`208`), interface **`extends`** to share a base shape (`209_REAL_EXAMPLE.ts` — `BasePage` → `LoginPage`), and a class **`implements`** an interface (`210`).
+
+```ts
+// 209_REAL_EXAMPLE.ts — interface extends (share a base shape)
+interface BasePage { url: string; title: string; }
+interface LoginPage extends BasePage {
+  usernameSelector: string;
+  passwordSelector: string;
+  loginButtonSelector: string;
+}
+
+// 210_Class_Interface.ts — a class implements the contract
+interface Executable { name: string; run(): void; getStatus(): string; }
+class TestCase implements Executable {
+  constructor(public name: string) {}
+  run(): void { console.log("[RUN] " + this.name); }
+  getStatus(): string { return "PASS"; }
+}
+```
+
+### Run them
+
+```bash
+cd chapter_27_TypeScript_Interface
+node 201_IF.ts               # Node ≥ 22.18 runs .ts directly
+node 209_REAL_EXAMPLE.ts     # or: npx tsx 209_REAL_EXAMPLE.ts
+node 210_Class_Interface.ts
+```
+
+---
+
+## 📖 What's in Chapter 28 — Enums (Available Now)
+
+An **enum** names a fixed set of related constants — the allowed statuses, browsers, HTTP methods — so you use `TestStatus.Pass` instead of a loose `"PASS"` string.
+
+| File | Topic | What you'll learn |
+|------|-------|-------------------|
+| `211_ENUM.ts` | String enum | `enum TestStatus { Pass = "PASS", ... }` |
+| `212_Enum_Fn.ts` | Multiple enums | Severity levels + environment base-URLs |
+| `213_ENUM.ts` | Enum in `switch` | `launchBrowser(browser: Browser)` — exhaustive cases |
+| `214_API_.ts` | Enum as param | `sendRequest(method: HTTPMethod, ...)` |
+
+**Concept:** An enum is a named group of constants. String enums give each member a readable value (`Environment.Prod === "https://api.com"`), and the enum name becomes a **type** you can accept as a parameter.
+
+**Why:** Stops typos and magic strings. `browser: Browser` only accepts the four defined values — a stray `"chorme"` fails to compile, and autocomplete lists the valid options.
+
+**Q&A — why use this?**
+- **Q: Enum vs a plain string?** A: A string param accepts *any* string. An enum param accepts only the declared members — the compiler + editor enforce the set.
+- **Q: Why give members values (`= "PASS"`)?** A: String enums serialise to meaningful values (logs, API payloads) instead of the default `0,1,2` numeric ones.
+- **Q: Where in testing?** A: Statuses, severities, browsers, environments, HTTP verbs — any closed list a test picks from.
+
+```ts
+// 213_ENUM.ts — enum as a type + switch
+enum Browser { Chrome = "chrome", Firefox = "firefox", Safari = "safari", Edge = "edge" }
+function launchBrowser(browser: Browser): void {
+  switch (browser) {
+    case Browser.Chrome:  console.log("Launching Chromium"); break;
+    case Browser.Firefox: console.log("Launching Gecko"); break;
+    // ...
+  }
+}
+launchBrowser(Browser.Chrome);   // only Browser.* accepted
+```
+
+### Run them
+
+```bash
+cd chapter_28_ENUM
+node 213_ENUM.ts             # or: npx tsx 213_ENUM.ts
+node 214_API_.ts
+```
+
+---
+
+## 📖 What's in Chapter 29 — Generics (Available Now)
+
+**Generics** (`<T>`) let one function or class work with *any* type while staying type-safe — pass `<number>` and it's a number tool, pass `<string>` and it's a string tool, with no `any` and no duplication.
+
+| File | Topic | What you'll learn |
+|------|-------|-------------------|
+| `215_Generic.ts` | Generic function | `getFirstResult<T>(results: T[]): T` — plus the `!` non-null assertion |
+| `216_Generic_Class.ts` | Generic class | `TestDataStorage<T>` — typed add/getFirst/getAll |
+| `217_Generic_API_RESPONSE.ts` | Generic wrapper | `wrapResponse<T>(code, data)` — `{ statusCode, data: T }` |
+
+**Concept:** A type parameter `<T>` is a placeholder filled in at the call site. `getFirstResult<number>([...])` binds `T = number`, so the return is `number` — checked, not `any`.
+
+**Why:** Write a helper once, reuse it for every type. A `TestDataStorage<string>` and `TestDataStorage<number>` share code but keep their element types distinct.
+
+**Q&A — why use this?**
+- **Q: Generic vs `any`?** A: `any` throws away type info. `<T>` **remembers** it — `getFirstResult<string>(...)` returns `string`, so `.toUpperCase()` is valid and `.toFixed()` is an error.
+- **Q: What's the `!` in `results[0]!`?** A: The non-null assertion — with `noUncheckedIndexedAccess`, `results[0]` is `T | undefined`; `!` strips the `undefined`. Compile-time only, unsafe if the array is empty.
+- **Q: Do I always pass `<T>` explicitly?** A: No — TS often infers it from the arguments. Explicit `<number>` is for clarity or when inference can't tell.
+
+```ts
+// 216_Generic_Class.ts — one class, many element types
+class TestDataStorage<T> {
+  private items: T[] = [];
+  add(item: T): void { this.items.push(item); }
+  getFirst(): T { return this.items[0]!; }
+  getAll(): T[] { return this.items; }
+}
+const codes = new TestDataStorage<number>();   // number store
+const names = new TestDataStorage<string>();   // string store
+codes.add(200); names.add("Login Test");
+```
+
+### Run them
+
+```bash
+cd chapter_29_Typescript_Generic
+node 215_Generic.ts          # or: npx tsx 215_Generic.ts
+node 216_Generic_Class.ts
+```
+
+---
+
+## 📖 What's in Chapter 30 — Access Modifiers & Abstract Classes (Available Now)
+
+TypeScript's `public` / `private` / `protected` / `readonly` control **who can touch a class member**, and `abstract` classes force subclasses to implement a contract while sharing base code.
+
+| File | Topic | What you'll learn |
+|------|-------|-------------------|
+| `218_PPP.ts` | public / private / protected | `apiKey` private, `timeout` protected (subclass sees it), `baseURL` public |
+| `219_PageObjectModel.ts` | protected in POM | `BasePage.navigate()` is `protected` — used by `LoginPage`, hidden outside |
+| `220_READONLY.ts` | readonly fields | Config set in the constructor, then frozen |
+| `221_Abstract_Class.ts` | abstract class | `abstract setup()` must be implemented; `loan1()` inherited as shared code |
+
+**Concept:** Modifiers scope access — `private` (this class only), `protected` (class + subclasses), `public` (anywhere, the default), `readonly` (no reassignment after init). An `abstract` class can't be instantiated; it defines `abstract` methods children must supply plus concrete methods they inherit.
+
+**Why:** Encapsulation with compiler teeth. A Page Object hides internals (`private`), shares helpers with subclasses (`protected`), and an abstract `BaseTest` guarantees every test has `setup`/`execute`/`teardown`.
+
+**Q&A — why use this?**
+- **Q: private vs protected?** A: `private` is invisible even to subclasses; `protected` is visible to subclasses but not outside. `219_PageObjectModel.ts` uses `protected navigate()` so `LoginPage` can call it.
+- **Q: abstract class vs interface?** A: An interface is a pure shape (erased at runtime). An abstract class carries **real code + state + constructors** and can force overrides — pick it when children share implementation.
+- **Q: TS `private` vs JS `#private`?** A: `#` is a runtime-enforced hard private (Ch 21/22). TS `private` is compile-time only — it disappears in the emitted JS.
+
+```ts
+// 221_Abstract_Class.ts — forced contract + shared code
+abstract class BaseTest {
+  protected testName: string;
+  constructor(testName: string) { this.testName = testName; }
+  abstract setup(): void;      // child MUST implement
+  abstract execute(): void;
+  loan1(): void { console.log("Hi"); }   // inherited as-is
+}
+class UITest extends BaseTest {
+  setup(): void { console.log("Setup: launch browser"); }
+  execute(): void { console.log("Execute: click, fill"); }
+  // loan1() inherited free
+}
+```
+
+### Run them
+
+```bash
+cd chapter_30_PRIVATE_PUBLIC_PROTECTED
+node 218_PPP.ts              # or: npx tsx 218_PPP.ts
+node 221_Abstract_Class.ts
+```
+
+---
+
+## 📖 What's in Chapter 31 — Type Assertions, Override & Decorators (Available Now)
+
+Three power features that show up all over real Playwright/POM code: **type assertions** (`as`) to tell the compiler the shape of an `unknown` value, the **`override`** keyword to safely redefine a parent method, and **decorators** (`@Log`) to wrap methods with cross-cutting behaviour.
+
+| File | Topic | What you'll learn |
+|------|-------|-------------------|
+| `222_Type_As.ts` | Type assertion | `element as elementI` — treat `unknown` as a known interface |
+| `223_Type_Alias_As.ts` | Asserting a response | Cast raw `unknown` JSON to a typed `UserResponse` before reading fields |
+| `224_Override.ts` | `override` keyword | `LoginTest`/`APITest` each `override` `nihit_ready()` from `BaseTest` |
+| `225_IQ.ts` | Override IQ | A parent reference calls the **parent's** method — override is per-instance |
+| `226_Decorator.ts` | Method decorator | `@Log` rewrites `descriptor.value` to trace call args, then delegates |
+| `227_Decortors_2.ts` | Replacement decorator | Decorator returns a **new function** that runs before the original |
+| `228_Multiple_Decor.ts` | Stacked decorators | Two decorators on one method — applied bottom-up, run top-down |
+
+**Concept:** `as` is a compile-time promise ("trust me, this `unknown` is really this type") — no runtime check, no cost. `override` marks a method as intentionally replacing a base one, so a typo or a signature drift becomes a compile error. A decorator is a function that receives a method and wraps or replaces it, letting you add logging/timing/retry without touching the method body.
+
+**Why:** Playwright hands back `unknown`/`any` from `evaluate()` and API responses — `as` types them so autocomplete and checks work. POM base pages get overridden per page; `override` stops silent mismatches. Decorators are how you bolt `@step`/`@retry`/`@log` onto test actions in one line.
+
+**Q&A — why use this?**
+- **Q: Does `as` convert the value at runtime?** A: No. It's erased after compilation — purely a hint to the type checker. Assert the wrong shape and you get a runtime crash, not a caught error. Validate untrusted data instead of blindly asserting.
+- **Q: What does `override` actually buy me?** A: Safety. Enable `noImplicitOverride` and TS errors if you *forget* `override`, or if the base method you're overriding is renamed/removed — catching broken POM inheritance at compile time.
+- **Q: Which way do stacked decorators run?** A: They're **applied** bottom-to-top (`@BeforeSomeSomeThing` wraps first), so at call time the **top** decorator's code runs first. Decorators need `"experimentalDecorators": true` in `tsconfig.json`.
+
+```mermaid
+flowchart TD
+    subgraph AS["Type Assertion (as)"]
+        U[unknown JSON] -->|as UserResponse| T[typed object] --> R[read .status, .body]
+    end
+    subgraph OV["override"]
+        Base[BaseTest.nihit_ready] --> Child["LoginTest override nihit_ready"]
+    end
+    subgraph DEC["Decorators"]
+        M[add&#40;a,b&#41;] -->|@Log wraps| W[log args → call original → return]
+    end
+    style AS fill:#e0f7fa,stroke:#00838f
+    style OV fill:#f3e5f5,stroke:#7b1fa2
+    style DEC fill:#fff3e0,stroke:#e65100
+```
+
+```ts
+// 222_Type_As.ts — assert unknown onto a known shape
+let element: unknown = { tagName: "Button", textContent: "Submit", id: "submit-btn", disabled: false };
+interface elementI { tagName: string; textContent: string; id: string; disabled: boolean }
+let button = element as elementI;        // compile-time cast, zero runtime cost
+console.log("Tag:", button.tagName);     // Button
+
+// 224_Override.ts — override a base method safely
+class BaseTest { nihit_ready(): void { console.log("[BASE] Open browser"); } }
+class LoginTest extends BaseTest {
+  override nihit_ready(): void { console.log("[LoginTest] Open browser"); }
+}
+new LoginTest().nihit_ready();           // [LoginTest] Open browser
+
+// 226_Decorator.ts — a method decorator that traces calls
+function Log(target: any, methodName: string, descriptor: PropertyDescriptor) {
+  const original = descriptor.value;
+  descriptor.value = function (...args: any[]) {
+    console.log(`Called ${methodName} with args:`, args);
+    return original.apply(this, args);
+  };
+}
+class Calculator { @Log add(a: number, b: number) { return a + b; } }
+new Calculator().add(2, 3);              // Called add with args: [2, 3]
+```
+
+### Run them
+
+```bash
+cd chapter_31_Type_Overide_Decortors
+npx tsx 222_Type_As.ts       # → Tag/Text/ID/Disabled from asserted object
+npx tsx 224_Override.ts      # → each subclass runs its own nihit_ready()
+npx tsx 226_Decorator.ts     # → logs args, then returns 5
+npx tsx 228_Multiple_Decor.ts # → EAT then SLEEP then woof (top decorator runs first)
+```
+
+> Decorators need `experimentalDecorators: true` — set in this chapter's local `tsconfig.json` and in the root config.
+
+---
+
 ## 🔭 What's Coming Next
 
 ```mermaid
 graph TD
     subgraph next["Next Up — Playwright Basics"]
         N1[Ch 17: Promises ✅] --> N2[Ch 18: Async / Await ✅]
-        N2 --> N3[Ch 19: Playwright Basics]
-        N3 --> N4[Ch 20: Locators & POM]
+        N2 --> N3[Ch 19: Playwright Basics ✅]
+        N3 --> N4[Ch 20: Export / Import ✅]
+        N4 --> N5[Ch 21-24: OOP 4 Pillars ✅]
+        N5 --> N6[Ch 25: OOP Interview Qs ✅]
+        N6 --> N7[Ch 26: TypeScript ✅]
+        N7 --> N8[Ch 27: TS Interfaces ✅]
+        N8 --> N9[Ch 28: Enums ✅]
+        N9 --> N10[Ch 29: Generics ✅]
+        N10 --> N11[Ch 30: Access Modifiers + Abstract ✅]
+        N11 --> N12[Ch 31: Type Assertions, Override + Decorators ✅]
+        N12 --> N13[Ch 32: Playwright Fundamentals]
     end
 
     style next fill:#fff3e0,stroke:#e65100
@@ -4096,6 +4927,19 @@ graph TD
 - ✅ Chapter 16 — **Callbacks**: pass-a-function (named/anon/arrow), the `test()` callback shape, sync vs async (`forEach` vs `setTimeout`), event-loop ordering, callback hell / 24-step pyramid of doom, callbacks with parameters & return-driving (files `143`–`153`)
 - ✅ Chapter 17 — **Promises**: `new Promise` (resolve/reject), `.then`/`.catch`/`.finally`, chaining to flatten callback hell, `Promise.all` vs `allSettled`, IQ traps (`throw` in `.then`, settle order) (files `154`–`160`)
 - ✅ Chapter 18 — **Async / Await**: `async`/`await` as sugar over promises, `try/catch/finally` error handling, flat E2E awaits vs `.then()` chains, sequential vs parallel (`Promise.allSettled`), first real Playwright tests (files `161`–`167`)
+- ✅ Chapter 19 — **Playwright Basics**: first real PW project — `playwright.config.ts`, the built-in `page` fixture, `page.goto` + `toHaveTitle`, a `codegen`-recorded login flow (`fill`/`click`/`toBeVisible`/`toContainText`/`toMatchAriaSnapshot`)
+- ✅ Chapter 20 — **Export / Import (ES modules)**: named vs default exports, `as` alias for name clashes, mixing default + named (`chapter_20_Export_Import/` + `ExplainDefault.md`)
+- ✅ Chapter 21 — **Classes & Objects**: `new`/constructor/`this`, method vs function, `#private` fields, `static` class-level members (files `171`–`178`)
+- ✅ Chapter 22 — **Encapsulation**: `#private` + getter/setter gates, validation-on-write guarded setters (files `179`–`182`)
+- ✅ Chapter 23 — **Inheritance**: `extends`, `super()`/`super.method()`, override, multi-level, hierarchical, real Page Object Model (files `183`–`191`)
+- ✅ Chapter 24 — **Polymorphism**: method overriding — same name, different body per class (file `192`)
+- ✅ Chapter 25 — **OOP Interview Questions**: fields + `display()`, constructor default values, `this` per object, method chaining `return this` (`EX1`–`EX4`)
+- ✅ Chapter 26 — **TypeScript**: type annotations, primitives, `number[]`/`Array<string>`, `any` vs `unknown` + narrowing, `void` vs `never`, typed helpers (files `193`–`200`) + root `tsconfig.json`
+- ✅ Chapter 27 — **TypeScript Interfaces**: object-shape contracts, optional `?` & `readonly`, method signatures, callable function-type interfaces, interface `extends`, class `implements` (files `201`–`210`)
+- ✅ Chapter 28 — **Enums**: string enums as named constant sets, enum-as-type params, enum in `switch` — statuses, browsers, environments, HTTP methods (files `211`–`214`)
+- ✅ Chapter 29 — **Generics**: `<T>` generic functions, generic classes (`TestDataStorage<T>`), generic wrappers, `!` non-null assertion (files `215`–`217`)
+- ✅ Chapter 30 — **Access Modifiers & Abstract Classes**: `public`/`private`/`protected`/`readonly`, protected reuse in POM, `abstract` forced-contract classes (files `218`–`221`)
+- ✅ Chapter 31 — **Type Assertions, Override & Decorators**: `as` casts on `unknown`, the `override` keyword for safe POM inheritance, method decorators (`@Log`), replacement decorators and stacked/multiple decorators + local `tsconfig` with `experimentalDecorators` (files `222`–`228`)
 - ✅ **Per-chapter README** — every chapter folder now has its own deep-dive README.md
 
 ---
